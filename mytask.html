@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do Scheduler</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="task.png">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1 style="padding-bottom: 5px;color:papayawhip;">📌PLAN IT !</h1>
+      <h2 style="color:papayawhip">Your Smart Daily Planner⏳</h2>
+    </header>
+
+    <main>
+      <section class="form-card">
+        <form id="taskForm">
+          <input type="hidden" id="taskId" />
+
+          <label>
+            Task title
+            <input id="title" type="text" placeholder="E.g. Meeting with team" required />
+          </label>
+
+          <label class="textarea">
+            Notes (optional)
+            <textarea id="notes" placeholder="Details..."></textarea>
+          </label>
+
+          <div class="row">
+            <label>
+              Date
+              <input id="date" type="date" required />
+            </label>
+
+            <label>
+              Hour
+              <select id="hour" required></select>
+            </label>
+
+            <label>
+              Minute
+              <select id="minute" required></select>
+            </label>
+
+            <label>
+              AM/PM
+              <select id="ampm" required>
+                <option>AM</option>
+                <option>PM</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row small">
+            <label>
+              Reminder (minutes before)
+              <input id="remindMinutes" type="number" min="0" placeholder="0" />
+            </label>
+
+            <label class="checkbox">
+              <input id="notifyInApp" type="checkbox" checked />
+              In-app &amp; System notifications
+            </label>
+
+            <label class="checkbox">
+              <input id="markCompleteOnDue" type="checkbox" />
+              Auto mark complete when overdue
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="saveBtn" type="submit" style="color: black;">Add Task</button>
+            <button id="clearBtn" type="button" class="muted">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-card">
+        <div class="list-header">
+          <h2>Tasks📜</h2>
+          <div>
+            <button id="requestPerm" class="muted small">Enable Notifications</button>
+            <button id="clearAll" class="danger small">Delete All</button>
+          </div>
+        </div>
+
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+  </div>
+
+  <audio id="pingSound" src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAAAA..."></audio>
+  <!-- The above src is placeholder. Browsers usually accept an actual sound file. For simplicity we use visual + system notifications. -->
+
+  <script src="script.js"></script>
+</body>
+</html>
